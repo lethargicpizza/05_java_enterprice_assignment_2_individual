@@ -32,7 +32,7 @@ public class MovieController {
     }
 
     @PostMapping
-    public ResponseEntity<MovieResponse> create(@RequestBody MovieRequest movieRequest) {
+    public ResponseEntity<MovieResponse> create(@RequestBody @Valid MovieRequest movieRequest) {
         return ResponseEntity.status(HttpStatus.CREATED).body(movieService.create(movieRequest));
     }
 

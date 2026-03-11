@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(MovieNotFoundException.class)
-    public ResponseEntity<Map<String, Object>> handleBookNotFound(MovieNotFoundException ex) {
+    public ResponseEntity<Map<String, Object>> handleMovieNotFound(MovieNotFoundException ex) {
         return errorResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
