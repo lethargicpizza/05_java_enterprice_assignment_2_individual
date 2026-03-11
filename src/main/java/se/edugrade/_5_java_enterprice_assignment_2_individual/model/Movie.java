@@ -5,10 +5,10 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.data.annotation.Id;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,8 +32,9 @@ public class Movie {
     @NotBlank
     private String genre;
 
-    @Min(1888) @Max(2100)
-    private int year;
+    @Min(1888)
+    @Max(2100)
+    private Integer release_year;
 
     private String description;
 
@@ -41,11 +42,11 @@ public class Movie {
     @JsonManagedReference
     private List<Review> reviews = new ArrayList<>();
 
-    public Movie(String title, String director, String genre, int year, String description, List<Review> reviews) {
+    public Movie(String title, String director, String genre, Integer release_year, String description, List<Review> reviews) {
         this.title = title;
         this.director = director;
         this.genre = genre;
-        this.year = year;
+        this.release_year = release_year;
         this.description = description;
         this.reviews = reviews;
     }

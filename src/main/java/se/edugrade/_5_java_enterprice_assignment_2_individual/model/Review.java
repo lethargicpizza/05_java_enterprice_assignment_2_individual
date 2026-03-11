@@ -1,7 +1,6 @@
 package se.edugrade._5_java_enterprice_assignment_2_individual.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -10,8 +9,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.NonNull;
-import org.springframework.data.annotation.Id;
 
 import java.time.LocalDateTime;
 
@@ -34,8 +31,8 @@ public class Review {
     @NotBlank
     private String reviewer;
 
-    @NotNull
-    private LocalDateTime createdDate;
+    @NotBlank
+    private LocalDateTime created_date;
 
     @ManyToOne
     @JoinColumn(name="movie_id")
