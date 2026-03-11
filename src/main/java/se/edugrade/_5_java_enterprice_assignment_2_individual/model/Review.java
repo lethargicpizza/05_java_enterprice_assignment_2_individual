@@ -2,10 +2,7 @@ package se.edugrade._5_java_enterprice_assignment_2_individual.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,6 +23,7 @@ public class Review {
     private int rating;
 
     @NotBlank
+    @Size(min = 3, max = 1000)
     private String comment;
 
     @NotBlank
