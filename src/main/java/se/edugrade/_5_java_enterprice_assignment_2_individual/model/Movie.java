@@ -42,12 +42,11 @@ public class Movie {
     @JsonManagedReference
     private List<Review> reviews = new ArrayList<>();
 
-    public Movie(String title, String director, String genre, Integer release_year, String description, List<Review> reviews) {
+    public Movie(String title, String director, String genre, Integer release_year, String description) {
         this.title = title;
         this.director = director;
         this.genre = genre;
         this.release_year = release_year;
         this.description = description;
-        this.reviews = reviews;
     }
 }

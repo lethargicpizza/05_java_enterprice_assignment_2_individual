@@ -13,4 +13,5 @@ public class ReviewResponse {
     private String comment;
     private String reviewer;
     private LocalDateTime created_date;
+    private Long movie_id;
 }

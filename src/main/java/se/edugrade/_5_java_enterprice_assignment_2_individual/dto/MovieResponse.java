@@ -16,5 +16,5 @@ public class MovieResponse {
     private String genre;
     private int release_year;
     private String description;
-    private List<Review> reviews = new ArrayList<>();
+    private List<ReviewResponse> reviewResponses = new ArrayList<>();
 }
