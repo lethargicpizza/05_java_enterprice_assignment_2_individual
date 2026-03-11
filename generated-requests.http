@@ -61,8 +61,8 @@ Content-Type: application/json
 GET http://localhost:8080/movies/2/reviews
 Accept: application/json
 
-### Tar bort alla recensioner för film med id= 3
-DELETE http://localhost:8080/movies/3
+### Tar bort en viss recension
+DELETE http://localhost:8080/reviews/2
 
 
 ### EXTRA
