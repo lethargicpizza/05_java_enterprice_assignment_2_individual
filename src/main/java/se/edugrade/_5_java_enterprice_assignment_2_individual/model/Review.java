@@ -31,7 +31,7 @@ public class Review {
     @NotBlank
     private String reviewer;
 
-    @NotBlank
+    @NotNull
     private LocalDateTime created_date;
 
     @ManyToOne

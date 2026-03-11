@@ -18,7 +18,4 @@ public class ReviewRequest {
 
     @NotBlank
     private String reviewer;
-
-    @NotBlank
-    private LocalDateTime created_date;
 }
