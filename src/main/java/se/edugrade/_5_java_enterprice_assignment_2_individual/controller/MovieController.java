@@ -12,6 +12,7 @@ import se.edugrade._5_java_enterprice_assignment_2_individual.dto.MovieResponse;
 import se.edugrade._5_java_enterprice_assignment_2_individual.service.MovieService;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/movies")
@@ -52,5 +53,16 @@ public class MovieController {
             @RequestParam(required = false) String genre,
             @RequestParam(required = false) String director) {
         return ResponseEntity.ok(movieService.search(genre, director));
+    }
+
+    @GetMapping("/{id}/average-rating")
+    public ResponseEntity<Map<String, Double>> getAverageRating(@PathVariable Long id) {
+        return ResponseEntity.ok(Map.of("averageRating", movieService.getAverageRating(id)));
+    }
+
+    @GetMapping("/top-rated")
+    public ResponseEntity<List<MovieResponse>> getTopRated(
+            @RequestParam(defaultValue = "4.0") double minRating) {
+        return ResponseEntity.ok(movieService.getTopRated(minRating));
     }
 }

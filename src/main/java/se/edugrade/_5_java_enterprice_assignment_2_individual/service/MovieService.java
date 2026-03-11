@@ -77,6 +77,19 @@ public class MovieService {
         return movieRepository.findAll().stream().map(UtilityService::toMovieResponse).toList();
     }
 
+    // Extra!
+    public double getAverageRating(Long id) {
+        getMovieByIdOrThrow(id);
+        Double avg = movieRepository.findAverageRatingByMovieId(id);
+        return avg != null ? avg : 0.0;
+    }
+
+    public List<MovieResponse> getTopRated(double minRating) {
+        return movieRepository.findMoviesWithAverageRatingAtLeast(minRating).stream()
+                .map(UtilityService::toMovieResponse).toList();
+    }
+
+
     // Hjälp-metoder!
     private Movie getMovieByIdOrThrow(Long id) {
         return movieRepository.findById(id).orElseThrow(() -> {
