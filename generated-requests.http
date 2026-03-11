@@ -1,0 +1,76 @@
+### FILMER!
+
+### Samtliga filmer (sida 1, 10 per sida)
+GET http://localhost:8080/movies?page=0&size=10
+
+### Visa en film efter eget val
+GET http://localhost:8080/movies/3
+
+### Skapa ny film
+POST http://localhost:8080/movies
+Content-Type: application/json
+
+{
+  "title": "Inception",
+  "director": "Christopher Nolan",
+  "genre": "Sci-Fi",
+  "release_year": 2010,
+  "description": "A thief who steals corporate secrets through dream-sharing technology"
+}
+
+### Uppdatera ny film
+PUT http://localhost:8080/movies/1
+Content-Type: application/json
+
+{
+  "title": "1984",
+  "director": "Michael Radford",
+  "genre": "Dystopia",
+  "release_year": 1984,
+  "description": "Big Brother is watching you!"
+}
+
+### Tar bort en film
+DELETE http://localhost:8080/movies/1
+
+### Filmer efter genre
+GET http://localhost:8080/movies/search?genre=Action
+Accept: application/json
+
+### Filmer efter regissör
+GET http://localhost:8080/movies/search?director=Uli Edel
+Accept: application/json
+
+### Försöker ta fram information om en film som inte existerar
+http://localhost:8080/movies/99
+
+
+### RECENSIONER
+
+### Skriv en ny recension
+POST localhost:8080/movies/3/reviews
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Mycket bra skildring av terroristerna som härjade i Västtyskland på 70-talet",
+  "reviewer": "Grace"
+}
+
+### Hämta alla recensioner för film med id= 2
+GET http://localhost:8080/movies/2/reviews
+Accept: application/json
+
+### Tar bort alla recensioner för film med id= 3
+DELETE http://localhost:8080/movies/3
+
+
+### EXTRA
+
+### Hämta snittbetyg för film id=2
+GET http://localhost:8080/movies/2/average-rating
+Accept: application/json
+
+### Hämta topp-betygsatta filmer (snitt >= 4.0)
+GET http://localhost:8080/movies/top-rated?minRating=4
+Accept: application/json
