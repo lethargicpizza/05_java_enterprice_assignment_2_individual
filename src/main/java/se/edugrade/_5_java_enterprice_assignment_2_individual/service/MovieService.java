@@ -41,6 +41,7 @@ public class MovieService {
         );
 
         Movie saved = movieRepository.save(movie);
+        log.info("Created movie: {} (id={})", saved.getTitle(), saved.getId());
         return UtilityService.toMovieResponse(saved);
     }
 
