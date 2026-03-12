@@ -51,5 +51,5 @@ REST-API för att hantera filmer och recensioner.
 | Metod | Endpoint | Beskrivning |
 |-------|----------|-------------|
 | GET | `/movies/{id}/reviews` | Hämta alla recensioner för en specifik film |
-| POST | `/movies/{id}/reviews` | Skapa en recension för en bok |
+| POST | `/movies/{id}/reviews` | Skapa en recension för en film |
 | DELETE | `/reviews/{id}` | Ta bort en recension |
