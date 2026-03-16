@@ -1,6 +1,5 @@
 package se.edugrade._5_java_enterprice_assignment_2_individual.repository;
 
-import lombok.AllArgsConstructor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

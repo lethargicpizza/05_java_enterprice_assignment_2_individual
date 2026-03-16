@@ -2,7 +2,6 @@ package se.edugrade._5_java_enterprice_assignment_2_individual.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import se.edugrade._5_java_enterprice_assignment_2_individual.model.Review;
 
 import java.util.ArrayList;
 import java.util.List;
