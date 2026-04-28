@@ -62,6 +62,30 @@
 
 
 
+<h2>Uppdatera film (PUT)</h2>
+
+<label>ID:</label>
+<input id="editId" placeholder="ID"><br>
+
+<label>Ny titel:</label>
+<input id="editTitle" placeholder="Titel"><br>
+
+<label>Ny regissör:</label>
+<input id="editDirector" placeholder="Regissör"><br>
+
+<label>Ny genre:</label>
+<input id="editGenre" placeholder="Genre"><br>
+
+<label>Nytt år:</label>
+<input id="editYear" type="number" placeholder="År"><br><br>
+
+<button onclick="updateMovie()">Uppdatera film</button>
+
+<pre id="putOutput"></pre>
+
+
+
+
 <script>
 async function loadData() {
   const res = await fetch("https://zero5-java-enterprice-assignment-2.onrender.com/movies?page=0&size=10");
@@ -114,6 +138,42 @@ async function createMovie() {
 
     loadData();
 }
+
+
+
+async function updateMovie() {
+  const id = document.getElementById("editId").value;
+
+  const movie = {
+    title: document.getElementById("editTitle").value,
+    director: document.getElementById("editDirector").value,
+    genre: document.getElementById("editGenre").value,
+    release_year: parseInt(document.getElementById("editYear").value)
+  };
+
+  const res = await fetch(`https://zero5-java-enterprice-assignment-2.onrender.com/movies/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(movie)
+  });
+
+  // Backend svarar med JSON
+  const result = await res.json();
+
+  // Töm JSON‑rutan
+  document.getElementById("putOutput").textContent = "";
+
+  // Töm input‑fälten
+  document.getElementById("editId").value = "";
+  document.getElementById("editTitle").value = "";
+  document.getElementById("editDirector").value = "";
+  document.getElementById("editGenre").value = "";
+  document.getElementById("editYear").value = "";
+
+  // ⭐ Uppdatera tabellen
+  await loadData();
+}
+
 
 </script>
 
