@@ -16,7 +16,8 @@ public class GlobalCorsConfig {
                 registry.addMapping("/**")
                         .allowedOrigins("http://127.0.0.1:5500",
                                 "http://localhost:5500",
-                                "https://zero5-java-enterprice-assignment-2.onrender.com")
+                                "https://zero5-java-enterprice-assignment-2.onrender.com",
+                                "https://zero5-java-enterprice-assignment-2-t4lj.onrender.com")
                         .allowedMethods("*");
             }
         };
