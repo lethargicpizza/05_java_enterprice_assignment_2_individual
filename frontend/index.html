@@ -85,6 +85,17 @@
 
 
 
+<h2>Ta bort film (DELETE)</h2>
+
+<label>ID:</label>
+<input id="deleteId" placeholder="ID"><br><br>
+
+<button onclick="deleteMovie()">Ta bort film</button>
+
+<pre id="deleteOutput"></pre>
+
+
+
 
 <script>
 async function loadData() {
@@ -174,6 +185,24 @@ async function updateMovie() {
   await loadData();
 }
 
+
+
+async function deleteMovie() {
+  const id = document.getElementById("deleteId").value;
+
+  const res = await fetch(`https://zero5-java-enterprice-assignment-2.onrender.com/movies/${id}`, {
+    method: "DELETE"
+  });
+
+  // Renderar inget JSON-svar (DELETE brukar inte returnera något)
+  document.getElementById("deleteOutput").textContent = "";
+
+  // Töm input-fältet
+  document.getElementById("deleteId").value = "";
+
+  // ⭐ Uppdatera tabellen
+  await loadData();
+}
 
 </script>
 
