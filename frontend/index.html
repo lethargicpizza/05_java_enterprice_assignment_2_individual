@@ -103,8 +103,16 @@ async function createMovie() {
   });
 
   const result = await res.json();
-  document.getElementById("postOutput").textContent =
-    JSON.stringify(result, null, 2);
+   // Töm JSON‑rutan
+  document.getElementById("postOutput").textContent = "";
+
+  // Töm input‑fälten
+  document.getElementById("newTitle").value = "";
+  document.getElementById("newDirector").value = "";
+  document.getElementById("newGenre").value = "";
+  document.getElementById("newYear").value = "";
+
+    loadData();
 }
 
 </script>
