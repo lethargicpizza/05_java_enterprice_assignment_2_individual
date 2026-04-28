@@ -41,6 +41,27 @@
   <tbody></tbody>
 </table>
 
+
+<h2>Skapa ny film</h2>
+
+<label>Titel:</label>
+<input id="newTitle" placeholder="Titel"><br>
+
+<label>Regissör:</label>
+<input id="newDirector" placeholder="Regissör"><br>
+
+<label>Genre:</label>
+<input id="newGenre" placeholder="Genre"><br>
+
+<label>År:</label>
+<input id="newYear" type="number" placeholder="År"><br><br>
+
+<button onclick="createMovie()">Skapa film</button>
+
+<pre id="postOutput"></pre>
+
+
+
 <script>
 async function loadData() {
   const res = await fetch("https://zero5-java-enterprice-assignment-2.onrender.com/movies?page=0&size=10");
@@ -65,6 +86,27 @@ async function loadData() {
 
   table.style.display = "table";
 }
+
+
+async function createMovie() {
+  const movie = {
+    title: document.getElementById("newTitle").value,
+    director: document.getElementById("newDirector").value,
+    genre: document.getElementById("newGenre").value,
+    release_year: parseInt(document.getElementById("newYear").value)
+  };
+
+  const res = await fetch("https://zero5-java-enterprice-assignment-2.onrender.com/movies", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(movie)
+  });
+
+  const result = await res.json();
+  document.getElementById("postOutput").textContent =
+    JSON.stringify(result, null, 2);
+}
+
 </script>
 
 </body>
