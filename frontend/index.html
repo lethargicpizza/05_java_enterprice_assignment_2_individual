@@ -41,44 +41,8 @@
   <tbody></tbody>
 </table>
 
-<!-- <script>
-async function loadData() {
-  const res = await fetch("http://localhost:8080/movies?page=0&size=10");
-  const json = await res.json();
-  const movies = json.content;
-
-  const table = document.getElementById("movieTable");
-  const tbody = table.querySelector("tbody");
-  tbody.innerHTML = ""; // rensa gammalt innehåll
-
-  movies.forEach(movie => {
-    const row = document.createElement("tr");
-    row.innerHTML = `
-      <td>${movie.id}</td>
-      <td>${movie.title}</td>
-      <td>${movie.director}</td>
-      <td>${movie.genre}</td>
-      <td>${movie.release_year}</td>
-    `;
-    tbody.appendChild(row);
-  });
-
-  table.style.display = "table";
-}
-</script>
-
 <script>
 async function loadData() {
-  const res = await fetch("http://localhost:8080/movies");
-    //const res = await fetch("https://zero5-java-enterprice-assignment-2.onrender.com/movies?page=0&size=10");
-  const data = await res.json();
-  document.getElementById("output").textContent = JSON.stringify(data, null, 2);
-}
-</script>   -->
-
-<script>
-async function loadData() {
-  //const res = await fetch("http://localhost:8080/movies?page=0&size=10");
   const res = await fetch("https://zero5-java-enterprice-assignment-2.onrender.com/movies?page=0&size=10");
   const json = await res.json();
   const movies = json.content;
